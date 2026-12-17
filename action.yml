@@ -1,0 +1,44 @@
+name: 'Furclip Review Starter'
+description: '零依赖 AI PR 审查：只读 Pull Request diff，用任意 OpenAI 兼容模型生成可操作审查评论；不 checkout 代码、不写仓库、不合并 PR。'
+author: 'Furclip'
+branding:
+  icon: 'eye'
+  color: 'purple'
+
+inputs:
+  model:
+    description: '模型 id（OpenAI-compatible Chat Completions；默认 deepseek-chat）'
+    required: false
+    default: 'deepseek-chat'
+  gate:
+    description: 'true 时，存在 blocker 级别 finding 则退出码 1（可用于 required check）'
+    required: false
+    default: 'false'
+  comment-on-pr:
+    description: 'true 时在 PR 发布或更新一条带 marker 的审查评论'
+    required: false
+    default: 'true'
+  max-files:
+    description: '最多审查的 PR 文件数（1-300）'
+    required: false
+    default: '100'
+  max-diff-chars:
+    description: '送入模型的 diff 字符上限（1000-200000）'
+    required: false
+    default: '60000'
+  fail-on-api-error:
+    description: 'true 时，GitHub/模型 API 失败会以退出码 3 失败；默认 false 不阻塞 PR'
+    required: false
+    default: 'false'
+
+outputs:
+  blocker-count:
+    description: 'blocker 级别的 finding 数量'
+  finding-count:
+    description: 'finding 总数'
+  review-summary:
+    description: '一句话审查结论'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
